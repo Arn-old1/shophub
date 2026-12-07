@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopHub</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <section>
+      <header>
+        <h1>
+          <span class="cart-h1"><ion-icon name="cart-outline"></ion-icon></span>
+          ShopHub
+        </h1>
+        <div class="searcharea">
+          <input type="search" placeholder="search products" /><span
+            ><ion-icon name="search-outline"></ion-icon
+          ></span>
+        </div>
+        <div class="person-details">
+          <ion-icon name="person-outline"></ion-icon>
+          <h2 class="account">Hello, Guest</h2>
+          <div class="wish">
+            <ion-icon name="heart-outline"></ion-icon>
+            <span class="wish_count"></span>
+            <p>WishList</p>
+          </div>
+          <div class="cart">
+            <ion-icon name="cart-outline"></ion-icon>
+            <span class="cart_count"></span>
+            <p>cart</p>
+          </div>
+        </div>
+      </header>
+      <nav class="navbar">
+        <ul>
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Deals</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Deals</a></li>
+          <li><a href="#">All categories</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <main class="hero">
+      <div class="container">
+        <p class="hero-label">YOUR EVERYDAY SHOPPING DESTINATION.</p>
+        <h2>Everything You Love, All in One Place.</h2>
+        <p class="hero-description">
+          From the latest electronics and Fashion to everyday essentials,find
+          what you need and a little more
+        </p>
+        <button>
+          Explore Now <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="categories_btns">
+        <div class="categories-btn">
+          <img src="images/electronics.jpg" />
+          <button>Electronics</button>
+        </div>
+        <div class="categories-btn">
+          <img src="images/polo.jpg" />
+          <button>Fashion</button>
+        </div>
+        <div class="categories-btn">
+          <img src="images/chair.jpg" />
+          <button>Home & Living</button>
+        </div>
+        <div class="categories-btn">
+          <img src="images/beauty.jpg" />
+          <button>Beauty</button>
+        </div>
+        <div class="categories-btn">
+          <img src="images/ball.jpg" />
+          <button>Sports</button>
+        </div>
+        <div class="categories-btn">
+          <img src="images/books.jpg" />
+          <button>Books</button>
+        </div>
+        <div class="categories-btn">
+          <img src="images/toys.jpg" />
+          <button>Toys & Games</button>
+        </div>
+        <div class="categories-btn">
+          <img src="images/kitchen.jpg" />
+          <button>Kitchen</button>
+        </div>
+        <div class="categories-btn">
+          <img src="images/iphones.jpg" />
+          <button>Phones</button>
+        </div>
+        <div class="categories-btn">
+          <img src="images/jewelry.jpg" />
+          <button>Jewelry</button>
+        </div>
+      </div>
+    </main>
+    <aside>
+      <div class="product_section">
+        <h6>Today's Deals <span>Upto 50% off</span></h6>
+        <div class="cart-container">
+          <p>
+            <ion-icon name="cart-outline"></ion-icon>
+            Your cart
+            <span class="cart_count">()</span>
+          </p>
+          <button>
+            Proceed to checkout
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+          <button>View cart</button>
+          <p class="cart-empty">Your cart is empty</p>
+          <div id="cartItems"></div>
+          <p>Subtotal:<span id="cartSubtotal">$0.00</span></p>
+        </div>
+        <div id="productsContainer"></div>
+      </div>
+    </aside>
+  </body>
+</html>
