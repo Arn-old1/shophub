@@ -650,3 +650,31 @@ const products = [
     image: "images/wart.jpg",
   },
 ];
+
+const cards = document.querySelector("#productsContainer");
+function renderCards(productsList) {
+  cards.innerHTML = productsList
+    .map(
+      (product) => `
+        <div class="product-card">
+          <div class="product-image">
+            <img src="${product.image}" alt="${product.name}">
+          </div>
+
+          <div class="product-info">
+            <p class="product-name">${product.name}</p>
+            <div class="product-prices">
+              <span class="current-price">$${product.price}</span>
+              <span class="original-price">$${product.originalPrice}</span>
+            </div>
+
+            <button class="add-cart-btn" data-id="${product.id}">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      `
+    )
+    .join("");
+}
+renderCards(products);

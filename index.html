@@ -3,132 +3,468 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ShopHub</title>
+    <meta
+      name="description"
+      content="ShopHub - Discover quality products across electronics, fashion, home and more."
+    />
+    <title>ShopHub | Your Everyday Marketplace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <script
-      type="module"
-      src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js"
-    ></script>
+
     <link rel="stylesheet" href="app.css" />
   </head>
+
   <body>
-    <section>
-      <header>
-        <h1>
-          <span class="cart-h1"><ion-icon name="cart-outline"></ion-icon></span>
-          ShopHub
-        </h1>
-        <div class="searcharea">
-          <input type="search" placeholder="search products" /><span
-            ><ion-icon name="search-outline"></ion-icon
-          ></span>
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+      <p>Free delivery on orders over $100</p>
+      <span>Discover something you love today.</span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-main">
+        <a href="#" class="logo">
+          <span class="logo-icon">
+            <ion-icon name="bag-handle-outline"></ion-icon>
+          </span>
+          <span>Shop<span class="logo-accent">Hub</span></span>
+        </a>
+
+        <form class="search-box" id="searchForm">
+          <ion-icon name="search-outline"></ion-icon>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search for products, brands and more..."
+            aria-label="Search products"
+          />
+          <button type="submit">Search</button>
+        </form>
+
+        <div class="header-actions">
+          <button class="account-action" id="loginBtn" type="button">
+            <ion-icon name="person-circle-outline"></ion-icon>
+            <span>
+              <small>Welcome</small>
+              <strong id="accountGreeting">Sign in / Register</strong>
+            </span>
+          </button>
+
+          <button class="header-icon-btn" id="wishlistBtn" type="button">
+            <span class="icon-wrap">
+              <ion-icon name="heart-outline"></ion-icon>
+              <span class="count-badge wish_count">0</span>
+            </span>
+            <small>Wishlist</small>
+          </button>
+
+          <button class="header-icon-btn" id="cartToggle" type="button">
+            <span class="icon-wrap">
+              <ion-icon name="bag-outline"></ion-icon>
+              <span class="count-badge cart_count">0</span>
+            </span>
+            <small>My Cart</small>
+          </button>
         </div>
-        <div class="person-details">
-          <ion-icon name="person-outline"></ion-icon>
-          <h2 class="account">Hello, Guest</h2>
-          <div class="wish">
-            <ion-icon name="heart-outline"></ion-icon>
-            <span class="wish_count"></span>
-            <p>WishList</p>
+      </div>
+
+      <!-- NAVIGATION -->
+      <nav class="main-nav">
+        <div class="nav-inner">
+          <div class="shop-label">
+            <ion-icon name="grid-outline"></ion-icon>
+            <span>Explore Shop</span>
           </div>
-          <div class="cart">
-            <ion-icon name="cart-outline"></ion-icon>
-            <span class="cart_count"></span>
-            <p>cart</p>
-          </div>
+
+          <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#products">Shop</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#new-arrivals">New Arrivals</a></li>
+            <li><a href="#deals">Why shopHub ?</a></li>
+          </ul>
+
+          <a href="#footer" class="nav-contact">Contact us</a>
         </div>
-      </header>
-      <nav class="navbar">
-        <ul>
-          <li><a href="#" class="active">Home</a></li>
-          <li><a href="#">New Arrivals</a></li>
-          <li><a href="#">Deals</a></li>
-          <li><a href="#">Contact</a></li>
-          <li><a href="#">Deals</a></li>
-          <li><a href="#">All categories</a></li>
-        </ul>
       </nav>
-    </section>
+    </header>
 
-    <main class="hero">
-      <div class="container">
-        <p class="hero-label">YOUR EVERYDAY SHOPPING DESTINATION.</p>
-        <h2>Everything You Love, All in One Place.</h2>
-        <p class="hero-description">
-          From the latest electronics and Fashion to everyday essentials,find
-          what you need and a little more
-        </p>
-        <button>
-          Explore Now <ion-icon name="arrow-forward-outline"></ion-icon>
-        </button>
-      </div>
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            THE MARKETPLACE YOU'LL LOVE
+          </span>
 
-      <div class="categories_btns">
-        <div class="categories-btn">
-          <img src="images/electronics.jpg" />
-          <button>Electronics</button>
-        </div>
-        <div class="categories-btn">
-          <img src="images/polo.jpg" />
-          <button>Fashion</button>
-        </div>
-        <div class="categories-btn">
-          <img src="images/chair.jpg" />
-          <button>Home & Living</button>
-        </div>
-        <div class="categories-btn">
-          <img src="images/beauty.jpg" />
-          <button>Beauty</button>
-        </div>
-        <div class="categories-btn">
-          <img src="images/ball.jpg" />
-          <button>Sports</button>
-        </div>
-        <div class="categories-btn">
-          <img src="images/books.jpg" />
-          <button>Books</button>
-        </div>
-        <div class="categories-btn">
-          <img src="images/toys.jpg" />
-          <button>Toys & Games</button>
-        </div>
-        <div class="categories-btn">
-          <img src="images/kitchen.jpg" />
-          <button>Kitchen</button>
-        </div>
-        <div class="categories-btn">
-          <img src="images/iphones.jpg" />
-          <button>Phones</button>
-        </div>
-        <div class="categories-btn">
-          <img src="images/jewelry.jpg" />
-          <button>Jewelry</button>
-        </div>
-      </div>
-    </main>
-    <aside>
-      <div class="product_section">
-        <h6>Today's Deals <span>Upto 50% off</span></h6>
-        <div class="cart-container">
+          <h1>
+            Find your next
+            <span>favourite thing.</span>
+          </h1>
+
           <p>
-            <ion-icon name="cart-outline"></ion-icon>
-            Your cart
-            <span class="cart_count">()</span>
+            From everyday essentials to the latest trends, discover products
+            that make life a little better.
           </p>
-          <button>
-            Proceed to checkout
+
+          <div class="hero-actions">
+            <a href="#products" class="primary-btn">
+              Explore products
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </a>
+
+            <a href="#categories" class="text-link"> Browse categories </a>
+          </div>
+
+          <div class="hero-trust">
+            <span
+              ><ion-icon name="shield-checkmark-outline"></ion-icon> Secure
+              shopping</span
+            >
+            <span
+              ><ion-icon name="cube-outline"></ion-icon> Quality products</span
+            >
+            <span><ion-icon name="heart-outline"></ion-icon> Made for you</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            src="images/backed.jpg"
+            alt="A selection of products available at ShopHub"
+          />
+          <div class="hero-floating-note">
+            <span class="note-icon"
+              ><ion-icon name="sparkles-outline"></ion-icon
+            ></span>
+            <span>
+              <strong>Discover more</strong>
+              <small>Something for everyone</small>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY SHORTCUTS -->
+      <section class="category-section" id="categories">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">EXPLORE THE STORE</span>
+            <h2>Shop by category</h2>
+            <p>Find exactly what you're looking for.</p>
+          </div>
+          <a href="#products" class="section-link">
+            View all products <ion-icon name="arrow-forward-outline"></ion-icon>
+          </a>
+        </div>
+
+        <div class="category-grid">
+          <button class="category-tile" data-category="Electronics">
+            <span class="category-image">
+              <img src="images/electronics.jpg" alt="" />
+            </span>
+            <span>Electronics</span>
             <ion-icon name="arrow-forward-outline"></ion-icon>
           </button>
-          <button>View cart</button>
-          <p class="cart-empty">Your cart is empty</p>
-          <div id="cartItems"></div>
-          <p>Subtotal:<span id="cartSubtotal">$0.00</span></p>
+
+          <button class="category-tile" data-category="Fashion">
+            <span class="category-image">
+              <img src="images/fashion.jpg" alt="" />
+            </span>
+            <span>Fashion</span>
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+
+          <button class="category-tile" data-category="Home & Living">
+            <span class="category-image">
+              <img src="images/chairs.jpg" alt="" />
+            </span>
+            <span>Home & Living</span>
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+
+          <button class="category-tile" data-category="Beauty">
+            <span class="category-image">
+              <img src="images/beats.jpg" alt="" />
+            </span>
+            <span>Beauty</span>
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+
+          <button class="category-tile" data-category="Sports">
+            <span class="category-image">
+              <img src="images/ball.jpg" alt="" />
+            </span>
+            <span>Sports</span>
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+
+          <button class="category-tile" data-category="Books">
+            <span class="category-image">
+              <img src="images/books.jpg" alt="" />
+            </span>
+            <span>Books</span>
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+
+          <button class="category-tile" data-category="Toys & Games">
+            <span class="category-image">
+              <img src="images/toys.jpg" alt="" />
+            </span>
+            <span>Toys & Games</span>
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+
+          <button class="category-tile" data-category="Kitchen">
+            <span class="category-image">
+              <img src="images/kitchen.jpg" alt="" />
+            </span>
+            <span>Kitchen</span>
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+
+          <button class="category-tile" data-category="Phones">
+            <span class="category-image">
+              <img src="images/iphone.jpg" alt="" />
+            </span>
+            <span>Phones</span>
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+
+          <button class="category-tile" data-category="Jewelry">
+            <span class="category-image">
+              <img src="images/jewlry.jpg" alt="" />
+            </span>
+            <span>Jewelry</span>
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
         </div>
-        <div id="productsContainer"></div>
+      </section>
+
+      <!-- PROMOTIONAL BANNER -->
+      <section class="promo-banner" id="deals">
+        <div class="promo-content">
+          <span class="promo-kicker">DON'T MISS OUT</span>
+          <h2>Good finds. Better prices.</h2>
+          <p>Explore selected products and enjoy special savings.</p>
+          <a href="#products" class="promo-btn">Shop the deals</a>
+        </div>
+        <div class="promo-decoration">
+          <ion-icon name="pricetag-outline"></ion-icon>
+        </div>
+      </section>
+
+      <!-- PRODUCTS AND CART -->
+      <section class="shop-section" id="products">
+        <div class="shop-heading">
+          <div>
+            <span class="section-kicker">HANDPICKED FOR YOU</span>
+            <h2>Today's popular picks</h2>
+            <p>Products worth adding to your collection.</p>
+          </div>
+
+          <div class="sort-control">
+            <label for="sortProducts">Sort by:</label>
+            <select id="sortProducts">
+              <option value="featured">Featured</option>
+              <option value="low-high">Price: Low to High</option>
+              <option value="high-low">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="shop-layout">
+          <div class="products-area">
+            <div class="product-toolbar">
+              <p>Showing <strong id="productCount">All products</strong></p>
+              <button id="clearFilters" type="button">Clear filters</button>
+            </div>
+
+            <!-- JavaScript renders product cards here -->
+            <div id="productsContainer" class="products-grid"></div>
+
+            <p id="noProducts" class="no-products" hidden>
+              No products found. Try another search.
+            </p>
+          </div>
+
+          <!-- CART SIDEBAR -->
+          <aside class="cart-panel" id="cartPanel">
+            <div class="cart-heading">
+              <div>
+                <span class="section-kicker">YOUR SELECTION</span>
+                <h3>
+                  Your shopping bag
+                  <span class="cart_count">0</span>
+                </h3>
+              </div>
+              <ion-icon name="bag-handle-outline"></ion-icon>
+            </div>
+
+            <div class="cart-empty">
+              <ion-icon name="bag-outline"></ion-icon>
+              <h4>Your bag is waiting</h4>
+              <p>Add something you love and it will appear here.</p>
+            </div>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-summary">
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">$0.00</strong>
+              </div>
+              <p>Delivery and taxes calculated at checkout.</p>
+              <button id="checkoutBtn" class="checkout-btn" type="button">
+                Proceed to checkout
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+              </button>
+              <button id="viewCartBtn" class="view-cart-btn" type="button">
+                View cart
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- NEW ARRIVALS PLACEHOLDER / SECTION ANCHOR -->
+      <section class="new-arrivals-anchor" id="new-arrivals">
+        <span>ALWAYS SOMETHING NEW</span>
+        <h2>Discover your next favourite.</h2>
+        <p>Explore our collection and find something made for you.</p>
+        <a href="#products">Explore the collection</a>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-icon">
+              <ion-icon name="bag-handle-outline"></ion-icon>
+            </span>
+            <span>Shop<span class="logo-accent">Hub</span></span>
+          </a>
+          <p>Your everyday marketplace for products you'll love.</p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="#products">Shop</a>
+          <a href="#categories">Categories</a>
+          <a href="#deals">Special deals</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Customer care</h4>
+          <a href="#footer">Contact us</a>
+          <a href="#footer">Delivery information</a>
+          <a href="#footer">Returns</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Stay connected</h4>
+          <p>Follow ShopHub for new arrivals and offers.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"
+              ><ion-icon name="logo-instagram"></ion-icon
+            ></a>
+            <a href="#" aria-label="Facebook"
+              ><ion-icon name="logo-facebook"></ion-icon
+            ></a>
+            <a href="#" aria-label="Twitter"
+              ><ion-icon name="logo-twitter"></ion-icon
+            ></a>
+          </div>
+        </div>
       </div>
-    </aside>
+
+      <div class="footer-bottom">
+        <p>© 2026 ShopHub. All rights reserved.</p>
+        <p>Designed for a better shopping experience.</p>
+      </div>
+    </footer>
+
+    <!-- LOGIN / REGISTER MODAL -->
+    <div class="modal-overlay" id="loginModal" aria-hidden="true">
+      <div
+        class="login-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="loginTitle"
+      >
+        <button
+          class="modal-close"
+          id="loginClose"
+          type="button"
+          aria-label="Close login"
+        >
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+
+        <div class="login-brand-icon">
+          <ion-icon name="person-circle-outline"></ion-icon>
+        </div>
+
+        <span class="section-kicker">WELCOME TO SHOPHUB</span>
+        <h2 id="loginTitle">Welcome back</h2>
+        <p class="login-description">
+          Sign in to enjoy a more personal shopping experience.
+        </p>
+
+        <form id="loginForm">
+          <label for="loginEmail">Email address</label>
+          <input
+            type="email"
+            id="loginEmail"
+            name="email"
+            placeholder="you@example.com"
+            required
+          />
+
+          <label for="loginPassword">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+
+          <button class="login-submit" type="submit">Sign in</button>
+        </form>
+
+        <p class="register-prompt">
+          New to ShopHub?
+          <button type="button" id="showRegister">Create an account</button>
+        </p>
+
+        <p class="login-terms">
+          By continuing, you agree to our terms and privacy policy.
+        </p>
+      </div>
+    </div>
+
+    <!-- IONICONS -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+
+    <!-- YOUR JAVASCRIPT -->
+    <script src="app.js" defer></script>
   </body>
 </html>
