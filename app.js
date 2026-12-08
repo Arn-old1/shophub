@@ -630,7 +630,7 @@ const products = [
     name: "Nova Xpro Smartphone",
     price: 699.99,
     rating: 4.8,
-    category: "phones",
+    category: "Phones",
     originalPrice: 799.99,
     image: "images/nova.jpg",
     description:
@@ -662,7 +662,7 @@ const products = [
     name: "Portable Phone Ring Light",
     price: 17.99,
     rating: 4.4,
-    category: "phones",
+    category: "Phones",
     originalPrice: "",
     image: "images/ring.jpg",
     description:
@@ -673,7 +673,7 @@ const products = [
     name: "USB-C charging Cable",
     price: 9.99,
     rating: 4.4,
-    category: "phones",
+    category: "Phones",
     originalPrice: 12.99,
     image: "images/cable.jpg",
     description: "Apple USB-C Woven Charge Cable (1m) ​​​​​​​",
@@ -683,7 +683,7 @@ const products = [
     name: "Wireless Phone Charger",
     price: 24.99,
     rating: 4.6,
-    category: "phones",
+    category: "Phones",
     originalPrice: 29.99,
     image: "images/charger.jpg",
     description:
@@ -694,7 +694,7 @@ const products = [
     name: "Adjustable Phone Tripod",
     price: 21.99,
     rating: 4.5,
-    category: "phones",
+    category: "Phones",
     originalPrice: "",
     image: "images/tripod.jpg",
     description:
@@ -705,7 +705,7 @@ const products = [
     name: "Gold Pendant Necklace",
     price: 34.99,
     rating: 4.7,
-    category: "Jewlry",
+    category: "Jewelry",
     originalPrice: 44.99,
     image: "images/pendant.jpg",
     description:
@@ -716,7 +716,7 @@ const products = [
     name: "Elegant sliver Bracelet",
     price: 24.99,
     rating: 4.5,
-    category: "Jewlry",
+    category: "Jewelry",
     originalPrice: "",
     image: "images/brackets.jpg",
     description:
@@ -727,7 +727,7 @@ const products = [
     name: "Classic Hoop Earrings",
     price: 16.99,
     rating: 4.4,
-    category: "Jewlry",
+    category: "Jewelry",
     originalPrice: 21.99,
     image: "images/ear.jpg",
     description:
@@ -738,7 +738,7 @@ const products = [
     name: "Diamond-style Ring",
     price: 29.99,
     rating: 4.5,
-    category: "Jewlry",
+    category: "Jewelry",
     originalPrice: 39.99,
     image: "images/ringg.jpg",
     description:
@@ -749,7 +749,7 @@ const products = [
     name: "Jewelry Gift Box Set",
     price: 49.99,
     rating: 4.7,
-    category: "Jewlry",
+    category: "Jewelry",
     originalPrice: 59.99,
     image: "images/set.jpg",
     description:
@@ -760,7 +760,7 @@ const products = [
     name: "Heart Pendant Necklace",
     price: 22.99,
     rating: 4.5,
-    category: "Jewlry",
+    category: "Jewelry",
     originalPrice: "",
     image: "images/pend.jpg",
     description:
@@ -771,7 +771,7 @@ const products = [
     name: "Crystal Stud Earrings",
     price: 14.99,
     rating: 4.4,
-    category: "Jewlry",
+    category: "Jewelry",
     originalPrice: 18.99,
     image: "images/leaf.jpg",
     description: "LEAFAEL Wish Stone Earrings for Women, Crystal Collection",
@@ -781,7 +781,7 @@ const products = [
     name: "Luxury-style Wristwatch",
     price: 59.99,
     rating: 4.7,
-    category: "Jewlry",
+    category: "Jewelry",
     originalPrice: 74.99,
     image: "images/wart.jpg",
     description:
@@ -804,7 +804,7 @@ function renderCards(productsList) {
             <div class="product-prices">
             <span class="product-description">${product.description}</span>
               <span class="current-price">$${product.price}</span>
-              <span class="product-rating">$${product.rating}</span>
+              <span class="product-rating">${product.rating}</span>
               <span class="original-price">$${product.originalPrice}</span>
             </div>
 
@@ -818,3 +818,17 @@ function renderCards(productsList) {
     .join("");
 }
 renderCards(products);
+
+const categorybtn = document.querySelectorAll(".category-tile");
+
+categorybtn.forEach((button) => {
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    const clicked = button.dataset.category;
+    console.log(clicked);
+    const filteredProducts = products.filter((product) => {
+      return clicked === product.category;
+    });
+    renderCards(filteredProducts);
+  });
+});
