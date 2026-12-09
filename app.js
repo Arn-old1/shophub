@@ -378,7 +378,7 @@ const products = [
     name: "The Slient Patient",
     price: 12.99,
     rating: 4.6,
-    category: "books",
+    category: "Books",
     originalPrice: 16.99,
     image: "images/pat.jpg",
     description:
@@ -389,7 +389,7 @@ const products = [
     name: "Atomic Habits",
     price: 17.99,
     rating: 4.8,
-    category: "books",
+    category: "Books",
     originalPrice: 21.99,
     image: "images/ato.jpg",
     description:
@@ -400,7 +400,7 @@ const products = [
     name: "Rich Dad Poor Dad",
     price: 14.99,
     rating: 4.5,
-    category: "books",
+    category: "Books",
     originalPrice: "",
     image: "images/poor.jpg",
     description:
@@ -411,7 +411,7 @@ const products = [
     name: "Deep Work",
     price: 16.99,
     rating: 4.6,
-    category: "books",
+    category: "Books",
     originalPrice: 19.99,
     image: "images/deep.jpg",
     description:
@@ -422,7 +422,7 @@ const products = [
     name: "Think and Grow Rich",
     price: 11.99,
     rating: 4.4,
-    category: "books",
+    category: "Books",
     originalPrice: "",
     image: "images/think.jpg",
     description:
@@ -433,7 +433,7 @@ const products = [
     name: "The Psychology of money",
     price: 15.99,
     rating: 4.7,
-    category: "books",
+    category: "Books",
     originalPrice: 19.99,
     image: "images/money.jpg",
     description:
@@ -444,7 +444,7 @@ const products = [
     name: "The Alchemist",
     price: 13.99,
     rating: 4.7,
-    category: "books",
+    category: "Books",
     originalPrice: "",
     image: "images/alchemist.jpg",
     description: "The Alchemist: A Fable About Following Your Dream",
@@ -805,7 +805,7 @@ function renderCards(productsList) {
             <span class="product-description">${product.description}</span>
               <span class="current-price">$${product.price}</span>
               <span class="product-rating">${product.rating}</span>
-              <span class="original-price">$${product.originalPrice}</span>
+              <span class="original-price">${product.originalPrice}</span>
             </div>
 
             <button class="add-cart-btn" data-id="${product.id}">
@@ -820,15 +820,33 @@ function renderCards(productsList) {
 renderCards(products);
 
 const categorybtn = document.querySelectorAll(".category-tile");
+const all = document.querySelector(".section-link");
 
 categorybtn.forEach((button) => {
   button.addEventListener("click", (event) => {
     event.preventDefault();
     const clicked = button.dataset.category;
-    console.log(clicked);
     const filteredProducts = products.filter((product) => {
       return clicked === product.category;
     });
     renderCards(filteredProducts);
   });
+});
+all.addEventListener("click", () => renderCards(products));
+
+const search = document.querySelector("#searchInput");
+search.addEventListener("input", (event) => {
+  const text = search.value.toLocaleLowerCase().trim();
+  const searchProducts = products.filter((product) => {
+    return [
+      product.name.toLocaleLowerCase() ||
+        product.description.toLocaleLowerCase() ||
+        product.price.toString(),
+    ].some((data) => data.includes(text));
+  });
+  if (searchProducts.length === 0) {
+    cards.innerHTML = `<p>No Matching product found!</p>`;
+    return;
+  }
+  renderCards(searchProducts);
 });
