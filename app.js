@@ -839,9 +839,10 @@ search.addEventListener("input", (event) => {
   const text = search.value.toLocaleLowerCase().trim();
   const searchProducts = products.filter((product) => {
     return [
-      product.name.toLocaleLowerCase() ||
-        product.description.toLocaleLowerCase() ||
-        product.price.toString(),
+      product.name.toLocaleLowerCase(),
+      product.description.toLowerCase(),
+      product.category.toLowerCase(),
+      product.price.toString(),
     ].some((data) => data.includes(text));
   });
   if (searchProducts.length === 0) {
@@ -849,4 +850,18 @@ search.addEventListener("input", (event) => {
     return;
   }
   renderCards(searchProducts);
+});
+
+const sortProducts = document.querySelector("#sortProducts");
+sortProducts.addEventListener("change", (event) => {
+  event.preventDefault();
+  const sortSelected = event.target.value;
+  const sortedProduct = [...products].sort((a, b) => {
+    if (sortSelected === "low-high") {
+      return a.price - b.price;
+    } else if (sortSelected === "high-low") {
+      return b.price - a.price;
+    }
+  });
+  renderCards(sortedProduct);
 });
