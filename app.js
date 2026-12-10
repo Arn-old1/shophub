@@ -1,4 +1,5 @@
 const cart = [];
+let wishlist = [];
 const products = [
   {
     id: 1,
@@ -823,8 +824,11 @@ function renderCards(productsList) {
 }
 renderCards(products);
 
-const categorybtn = document.querySelectorAll(".category-tile");
 const all = document.querySelector(".section-link");
+const search = document.querySelector("#searchInput");
+const sortProducts = document.querySelector("#sortProducts");
+const categorybtn = document.querySelectorAll(".category-tile");
+const productContainer = document.querySelector("#productsContainer");
 
 categorybtn.forEach((button) => {
   button.addEventListener("click", (event) => {
@@ -838,7 +842,6 @@ categorybtn.forEach((button) => {
 });
 all.addEventListener("click", () => renderCards(products));
 
-const search = document.querySelector("#searchInput");
 search.addEventListener("input", (event) => {
   const text = search.value.toLocaleLowerCase().trim();
   const searchProducts = products.filter((product) => {
@@ -856,7 +859,6 @@ search.addEventListener("input", (event) => {
   renderCards(searchProducts);
 });
 
-const sortProducts = document.querySelector("#sortProducts");
 sortProducts.addEventListener("change", (event) => {
   event.preventDefault();
   const sortSelected = event.target.value;
@@ -872,4 +874,20 @@ sortProducts.addEventListener("change", (event) => {
     }
   });
   renderCards(sortedProduct);
+});
+
+productContainer.addEventListener("click", (event) => {
+  event.preventDefault();
+  const button = event.target.closest(".wishlist-btn");
+  if (!button) return;
+  const id = +button.dataset.id;
+  const alreadyAdded = wishlist.some((product) => product.id === id);
+  if (alreadyAdded) {
+    wishlist = wishlist.filter((product) => product.id !== id);
+    wishlist;
+  } else {
+    const selectedProducts = products.find((product) => product.id === id);
+    wishlist.push(selectedProducts);
+  }
+  document.querySelector(".wish_count").textContent = wishlist.length;
 });
