@@ -797,6 +797,10 @@ function renderCards(productsList) {
         <div class="product-card">
           <div class="product-image">
             <img src="${product.image}" alt="${product.name}">
+            <button class="wishlist-btn" data-id="${product.id}"type="button" 
+            aria-label="Add to wishlist"><ion-icon name="heart-outline">
+            </ion-icon>
+           </button>
           </div>
 
           <div class="product-info">
@@ -846,7 +850,7 @@ search.addEventListener("input", (event) => {
     ].some((data) => data.includes(text));
   });
   if (searchProducts.length === 0) {
-    cards.innerHTML = `<p>No Matching product found!</p>`;
+    cards.innerHTML = `<p class="no-products">No Matching product found!</p>`;
     return;
   }
   renderCards(searchProducts);
@@ -861,6 +865,10 @@ sortProducts.addEventListener("change", (event) => {
       return a.price - b.price;
     } else if (sortSelected === "high-low") {
       return b.price - a.price;
+    } else if (sortSelected === "rating") {
+      return b.rating - a.rating;
+    } else if (sortSelected === "featured") {
+      return renderCards(products);
     }
   });
   renderCards(sortedProduct);

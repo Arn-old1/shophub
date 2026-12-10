@@ -746,15 +746,6 @@ ion-icon {
     transform: translateY(0);
   }
 }
-@keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.08);
-  }
-}
 
 .product-card:hover {
   transform: translateY(-5px);
@@ -898,6 +889,41 @@ ion-icon {
   border-radius: 13px;
   background: white;
   box-shadow: 0 8px 25px rgba(30, 50, 38, 0.04);
+}
+
+.wishlist-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #202522;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.wishlist-btn:hover {
+  background: #e76f51;
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.wishlist-btn.active {
+  background: #e76f51;
+  color: #ffffff;
+}
+
+.wishlist-btn.active ion-icon {
+  color: #ffffff;
 }
 
 .cart-heading {
