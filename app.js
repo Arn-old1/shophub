@@ -798,7 +798,8 @@ function renderCards(productsList) {
         <div class="product-card">
           <div class="product-image">
             <img src="${product.image}" alt="${product.name}">
-            <button class="wishlist-btn ${
+            <button 
+            class="wishlist-btn ${
               wishlist.some((item) => item.id === product.id) ? "active" : ""
             }"data-id="${product.id}"type="button"><ion-icon name="${
         wishlist.some((item) => item.id === product.id)
@@ -886,12 +887,17 @@ productContainer.addEventListener("click", (event) => {
   if (!button) return;
   const id = +button.dataset.id;
   const alreadyAdded = wishlist.some((product) => product.id === id);
+  const icon = button.querySelector("ion-icon");
+
   if (alreadyAdded) {
+    button.classList.remove("active");
+    icon.setAttribute("name", "heart-outline");
     wishlist = wishlist.filter((product) => product.id !== id);
   } else {
+    button.classList.add("active");
+    icon.setAttribute("name", "heart");
     const selectedProducts = products.find((product) => product.id === id);
     wishlist.push(selectedProducts);
   }
   document.querySelector(".wish_count").textContent = wishlist.length;
-  renderCards(products);
 });
