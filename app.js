@@ -798,10 +798,14 @@ function renderCards(productsList) {
         <div class="product-card">
           <div class="product-image">
             <img src="${product.image}" alt="${product.name}">
-            <button class="wishlist-btn" data-id="${product.id}"type="button" 
-            aria-label="Add to wishlist"><ion-icon name="heart-outline">
-            </ion-icon>
-           </button>
+            <button class="wishlist-btn ${
+              wishlist.some((item) => item.id === product.id) ? "active" : ""
+            }"data-id="${product.id}"type="button"><ion-icon name="${
+        wishlist.some((item) => item.id === product.id)
+          ? "heart"
+          : "heart-outline"
+      }"></ion-icon>
+          </button>
           </div>
 
           <div class="product-info">
@@ -884,10 +888,10 @@ productContainer.addEventListener("click", (event) => {
   const alreadyAdded = wishlist.some((product) => product.id === id);
   if (alreadyAdded) {
     wishlist = wishlist.filter((product) => product.id !== id);
-    wishlist;
   } else {
     const selectedProducts = products.find((product) => product.id === id);
     wishlist.push(selectedProducts);
   }
   document.querySelector(".wish_count").textContent = wishlist.length;
+  renderCards(products);
 });
