@@ -790,9 +790,17 @@ const products = [
   },
 ];
 
+const buttons = document.querySelectorAll(".home-link");
+buttons.forEach((button) => {
+  button.addEventListener("click", () => {
+    buttons.forEach((btn) => btn.classList.remove("active"));
+    button.classList.add("active");
+  });
+});
+
 const cards = document.querySelector("#productsContainer");
-function renderCards(productsList) {
-  cards.innerHTML = productsList
+function renderCards(productsList, container = cards) {
+  container.innerHTML = productsList
     .map(
       (product) => `
         <div class="product-card">
@@ -858,7 +866,7 @@ search.addEventListener("input", (event) => {
     ].some((data) => data.includes(text));
   });
   if (searchProducts.length === 0) {
-    cards.innerHTML = `<p class="no-products">No Matching product found!</p>`;
+    cards.innerHTML = noProducts.hidden = false;
     return;
   }
   renderCards(searchProducts);
@@ -899,5 +907,58 @@ productContainer.addEventListener("click", (event) => {
     const selectedProducts = products.find((product) => product.id === id);
     wishlist.push(selectedProducts);
   }
+
   document.querySelector(".wish_count").textContent = wishlist.length;
+});
+
+const wishlistBtn = document.querySelector("#wishlistBtn");
+const noProducts = document.querySelector("#noProducts");
+const wishlistView = document.querySelector("#wishlistView");
+const wishlistProducts = document.querySelector("#wishlistProducts");
+const emptyWishlist = document.querySelector("#emptyWishlist");
+const backToShop = document.querySelector("#backToShop");
+const productsContainer = document.querySelector("#productsContainer");
+
+wishlistBtn.addEventListener("click", (event) => {
+  cards.style.display = "none";
+  wishlistView.hidden = false;
+
+  if (wishlist.length === 0) {
+    emptyWishlist.hidden = false;
+    wishlistProducts.innerHTML = "";
+  } else {
+    emptyWishlist.hidden = true;
+    renderCards(wishlist, wishlistProducts);
+  }
+});
+backToShop.addEventListener("click", (event) => {
+  event.preventDefault();
+  wishlistView.hidden = true;
+
+  cards.style.display = "grid";
+});
+
+wishlistProducts.addEventListener("click", (event) => {
+  const button = event.target.closest(".wishlist-btn");
+
+  if (!button) return;
+
+  const id = Number(button.dataset.id);
+
+  wishlist = wishlist.filter((product) => product.id !== id);
+  const shopButton = cards.querySelector(`.wishlist-btn[data-id="${id}"]`);
+
+  if (shopButton) {
+    shopButton.classList.remove("active");
+
+    shopButton.querySelector("ion-icon").setAttribute("name", "heart-outline");
+  }
+  document.querySelector(".wish_count").textContent = wishlist.length;
+
+  if (wishlist.length === 0) {
+    wishlistProducts.innerHTML = "";
+    emptyWishlist.hidden = false;
+  } else {
+    renderCards(wishlist, wishlistProducts);
+  }
 });

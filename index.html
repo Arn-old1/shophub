@@ -80,11 +80,11 @@
           </div>
 
           <ul class="nav-links">
-            <li><a href="#" class="active">Home</a></li>
-            <li><a href="#products">Shop</a></li>
-            <li><a href="#categories">Categories</a></li>
-            <li><a href="#new-arrivals">New Arrivals</a></li>
-            <li><a href="#deals">Why shopHub ?</a></li>
+            <li><a href="#" class="active home-link">Home</a></li>
+            <li><a href="#products" class="home-link">Shop</a></li>
+            <li><a href="#categories" class="home-link">Categories</a></li>
+            <li><a href="#new-arrivals" class="home-link">New Arrivals</a></li>
+            <li><a href="#deals" class="home-link">Why shopHub ?</a></li>
           </ul>
 
           <a href="#footer" class="nav-contact">Contact us</a>
@@ -278,6 +278,26 @@
             <div class="product-toolbar">
               <p>Showing <strong id="productCount">All products</strong></p>
               <button id="clearFilters" type="button">Clear filters</button>
+            </div>
+
+            <div id="wishlistView" class="wishlist-view" hidden>
+              <div class="wishlist-heading">
+                <div>
+                  <span class="section-kicker">YOUR SAVED ITEMS</span>
+                  <h2>My Wishlist</h2>
+                  <p>Products you've saved for later.</p>
+                </div>
+
+                <button id="backToShop" type="button">Continue shopping</button>
+              </div>
+
+              <div id="wishlistProducts" class="products-grid"></div>
+
+              <div id="emptyWishlist" class="empty-wishlist" hidden>
+                <ion-icon name="heart-outline"></ion-icon>
+                <h3>Your wishlist is empty</h3>
+                <p>Save products you love and find them here.</p>
+              </div>
             </div>
 
             <div id="productsContainer" class="products-grid"></div>
