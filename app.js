@@ -943,7 +943,7 @@ wishlistProducts.addEventListener("click", (event) => {
 
   if (!button) return;
 
-  const id = Number(button.dataset.id);
+  const id = +button.dataset.id;
 
   wishlist = wishlist.filter((product) => product.id !== id);
   const shopButton = cards.querySelector(`.wishlist-btn[data-id="${id}"]`);
@@ -961,4 +961,39 @@ wishlistProducts.addEventListener("click", (event) => {
   } else {
     renderCards(wishlist, wishlistProducts);
   }
+});
+
+const cartPanel = document.querySelector("#cartPanel");
+const cartItems = document.querySelector("#cartItems");
+const cartCount = document.querySelectorAll(".cartCount");
+const cartSubtotal = document.querySelector("#cartSubtotal");
+const checkout = document.querySelector("#checkoutBtn");
+const cartBtn = document.querySelector(".add-cart-btn");
+
+productContainer.addEventListener("click", (event) => {
+  const cartBtn = event.target.closest(".add-cart-btn");
+
+  if (!cartBtn) return;
+
+  const clicks = +cartBtn.dataset.id;
+
+  const selectedProducts = products.find((item) => item.id === clicks);
+
+  const alreadyExists = cart.find((item) => item.id === clicks);
+  if (alreadyExists) {
+    alreadyExists.quantity++;
+  } else {
+    cart.push({ ...selectedProducts, quantity: 1 });
+  }
+
+  const totalQuantity = cart.reduce((sum, item) => {
+    return sum + item.quantity;
+  }, 0);
+
+  const subtotal = cart.reduce((sum, item) => {
+    return sum + item.price * item.quantity;
+  }, 0);
+
+  cartCount.forEach((cart) => (cart.textContent = totalQuantity));
+  cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
 });
