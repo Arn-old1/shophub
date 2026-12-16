@@ -313,13 +313,13 @@
                 <span class="section-kicker">YOUR SELECTION</span>
                 <h3>
                   Your shopping bag
-                  <span class="cart_count">0</span>
+                  <span class="cart_count cat">0</span>
                 </h3>
               </div>
               <ion-icon name="bag-handle-outline"></ion-icon>
             </div>
 
-            <div class="cart-empty">
+            <div class="cart-empty hidden">
               <ion-icon name="bag-outline"></ion-icon>
               <h4>Your bag is waiting</h4>
               <p>Add something you love and it will appear here.</p>
@@ -333,7 +333,12 @@
                 <strong id="cartSubtotal">$0.00</strong>
               </div>
               <p>Delivery and taxes calculated at checkout.</p>
-              <button id="checkoutBtn" class="checkout-btn" type="button">
+              <button
+                id="checkoutBtn"
+                class="checkout-btn"
+                type="button"
+                disabled
+              >
                 Proceed to checkout
                 <ion-icon name="arrow-forward-outline"></ion-icon>
               </button>
@@ -397,7 +402,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 ShopHub. All rights reserved.</p>
+        <p>© 2027 ShopHub. All rights reserved.</p>
         <p>Designed for a better shopping experience.</p>
       </div>
     </footer>
