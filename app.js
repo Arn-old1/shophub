@@ -1,5 +1,25 @@
-const cart = [];
+let cart = [];
 let wishlist = [];
+const all = document.querySelector(".section-link");
+const search = document.querySelector("#searchInput");
+const cartEmpty = document.querySelector(".cart-empty");
+const cartPanel = document.querySelector("#cartPanel");
+const cartItems = document.querySelector("#cartItems");
+const checkout = document.querySelector("#checkoutBtn");
+const buttons = document.querySelectorAll(".home-link");
+const noProducts = document.querySelector("#noProducts");
+const backToShop = document.querySelector("#backToShop");
+const cartCount = document.querySelectorAll(".cart_count");
+const cards = document.querySelector("#productsContainer");
+const wishlistBtn = document.querySelector("#wishlistBtn");
+const cartSubtotal = document.querySelector("#cartSubtotal");
+const sortProducts = document.querySelector("#sortProducts");
+const wishlistView = document.querySelector("#wishlistView");
+const emptyWishlist = document.querySelector("#emptyWishlist");
+const categorybtn = document.querySelectorAll(".category-tile");
+const wishlistProducts = document.querySelector("#wishlistProducts");
+const productContainer = document.querySelector("#productsContainer");
+
 const products = [
   {
     id: 1,
@@ -789,8 +809,6 @@ const products = [
       "Watches for Men Luxury Skeleton Tonneau Watch for Men Waterproof Adjustable Silicone Strap Steampunk Style Chronograph Calendar Date Business Luminous Cool Large Square Face Wristwatch",
   },
 ];
-
-const buttons = document.querySelectorAll(".home-link");
 buttons.forEach((button) => {
   button.addEventListener("click", () => {
     buttons.forEach((btn) => btn.classList.remove("active"));
@@ -798,7 +816,6 @@ buttons.forEach((button) => {
   });
 });
 
-const cards = document.querySelector("#productsContainer");
 function renderCards(productsList, container = cards) {
   container.innerHTML = productsList
     .map(
@@ -836,12 +853,6 @@ function renderCards(productsList, container = cards) {
     .join("");
 }
 renderCards(products);
-
-const all = document.querySelector(".section-link");
-const search = document.querySelector("#searchInput");
-const sortProducts = document.querySelector("#sortProducts");
-const categorybtn = document.querySelectorAll(".category-tile");
-const productContainer = document.querySelector("#productsContainer");
 
 categorybtn.forEach((button) => {
   button.addEventListener("click", (event) => {
@@ -911,14 +922,6 @@ productContainer.addEventListener("click", (event) => {
   document.querySelector(".wish_count").textContent = wishlist.length;
 });
 
-const wishlistBtn = document.querySelector("#wishlistBtn");
-const noProducts = document.querySelector("#noProducts");
-const wishlistView = document.querySelector("#wishlistView");
-const wishlistProducts = document.querySelector("#wishlistProducts");
-const emptyWishlist = document.querySelector("#emptyWishlist");
-const backToShop = document.querySelector("#backToShop");
-const productsContainer = document.querySelector("#productsContainer");
-
 wishlistBtn.addEventListener("click", (event) => {
   cards.style.display = "none";
   wishlistView.hidden = false;
@@ -963,13 +966,6 @@ wishlistProducts.addEventListener("click", (event) => {
   }
 });
 
-const cartPanel = document.querySelector("#cartPanel");
-const cartItems = document.querySelector("#cartItems");
-const cartCount = document.querySelectorAll(".cartCount");
-const cartSubtotal = document.querySelector("#cartSubtotal");
-const checkout = document.querySelector("#checkoutBtn");
-const cartBtn = document.querySelector(".add-cart-btn");
-
 productContainer.addEventListener("click", (event) => {
   const cartBtn = event.target.closest(".add-cart-btn");
 
@@ -996,4 +992,68 @@ productContainer.addEventListener("click", (event) => {
 
   cartCount.forEach((cart) => (cart.textContent = totalQuantity));
   cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+  renderCart();
+});
+
+function renderCart() {
+  if (cart.length === 0) {
+    cartEmpty.hidden = false;
+    checkout.disabled = true;
+  } else {
+    cartEmpty.hidden = true;
+    checkout.disabled = false;
+  }
+
+  cartItems.innerHTML = cart
+    .map((item) => {
+      return `<div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <p class="name">${item.name}</p>
+            <span class="price">$${item.price}</span>
+
+            <div class="cart-actions">
+           <button class="decrease-btn" data-id="${item.id}">-</button>
+           <span>${item.quantity}</span>
+           <button class="increase-btn" data-id="${item.id}">+</button>
+           <button class="remove-btn"  data-id="${item.id}">Remove</button>
+           </div>
+          </div>
+`;
+    })
+    .join("");
+}
+
+cartItems.addEventListener("click", (event) => {
+  event.preventDefault();
+  const clickBtn = event.target.closest(
+    ".increase-btn, .decrease-btn, .remove-btn"
+  );
+  if (!clickBtn) return;
+  const btn = +clickBtn.dataset.id;
+  const findId = cart.find((item) => item.id === btn);
+  if (!findId) return;
+
+  if (clickBtn.classList.contains("increase-btn")) {
+    findId.quantity++;
+  } else if (clickBtn.classList.contains("decrease-btn")) {
+    if (findId.quantity > 1) {
+      findId.quantity--;
+    } else {
+      cart = cart.filter((item) => item.id !== btn);
+    }
+  } else if (clickBtn.classList.contains("remove-btn")) {
+    cart = cart.filter((item) => item.id !== btn);
+  }
+  const totalQuantity = cart.reduce((sum, item) => {
+    return sum + item.quantity;
+  }, 0);
+
+  cartCount.forEach((cart) => (cart.textContent = totalQuantity));
+
+  const subtotal = cart.reduce((sum, item) => {
+    return sum + item.price * item.quantity;
+  }, 0);
+
+  cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+  renderCart();
 });
