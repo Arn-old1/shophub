@@ -1057,3 +1057,44 @@ cartItems.addEventListener("click", (event) => {
   cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
   renderCart();
 });
+const checkBtn = document.querySelector("#checkoutBtn");
+const checkModal = document.querySelector("#checkoutModal");
+const checkClose = document.querySelector("#checkoutClose");
+const checkForm = document.querySelector("#checkoutForm");
+const checkTotal = document.querySelector("#checkoutTotal");
+const successMessage = document.querySelector("#successMessage");
+const continueShopping = document.querySelector("#continueShopping");
+
+checkout.addEventListener("click", (event) => {
+  event.preventDefault();
+  if (cart.length === 0) return;
+  checkTotal.textContent = cartSubtotal.textContent;
+  checkModal.classList.add("show");
+});
+checkClose.addEventListener("click", () => checkModal.classList.remove("show"));
+
+checkForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (cart.length === 0) return;
+  checkForm.style.display = "none";
+  successMessage.style.display = "block";
+  cart = [];
+  cartCount.forEach((count) => {
+    count.textContent = 0;
+  });
+  cartSubtotal.textContent = "$0.00";
+  renderCart();
+});
+
+continueShopping.addEventListener("click", (event) => {
+  event.preventDefault();
+  checkModal.classList.remove("show");
+  checkForm.reset();
+  checkForm.style.display = "flex";
+  successMessage.style.display = "none";
+});
+
+const loginModal = document.querySelector("#loginModal");
+const loginClose = document.querySelector("#loginClose");
+const loginForm = document.querySelector("#loginForm");
+const showRegister = document.querySelector("#showRegister");

@@ -1159,9 +1159,165 @@ ion-icon {
   padding: 20px;
 }
 
+.success-icon {
+  width: 65px;
+  height: 65px;
+  background: #dcfce7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.success-icon ion-icon {
+  font-size: 35px;
+  color: #16a34a;
+}
+.success-message {
+  display: none;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.success-message h2 {
+  font-size: 24px;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.success-message p {
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.success-message button {
+  background: #e6672e;
+  color: #fff;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.success-message button:hover {
+  background: var(--coral);
+}
 .modal-overlay.show {
   display: flex;
   animation: fadeIn 0.25s ease;
+}
+.checkout-modal {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  animation: fadeIn 0.3s ease;
+}
+
+.checkout-modal h2 {
+  color: #172b4d;
+  font-size: 1.7rem;
+  margin: 10px 0;
+}
+
+.checkout-description {
+  color: #7b8794;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.checkout-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkout-modal label {
+  color: #263b59;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.checkout-modal input,
+.checkout-modal textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dce3ec;
+  border-radius: 9px;
+  outline: none;
+  background: #f9fbfd;
+  color: #172b4d;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.checkout-modal input:focus,
+.checkout-modal textarea:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  background: #ffffff;
+}
+
+.checkout-modal textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding: 17px 0;
+  border-top: 1px solid #e8edf3;
+  color: #263b59;
+  font-size: 1rem;
+}
+
+.checkout-total strong {
+  color: #e6672e;
+  font-size: 1.25rem;
+}
+
+.checkout-modal .checkout-btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  background: #e6672e;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.checkout-modal .checkout-btn:hover {
+  background: var(--coral);
+  transform: translateY(-2px);
+}
+
+.checkout-modal .checkout-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .login-modal {
@@ -1572,6 +1728,15 @@ ion-icon {
   .cart-item img {
     width: 65px;
     height: 65px;
+  }
+
+  .checkout-modal {
+    padding: 25px 20px;
+    border-radius: 14px;
+  }
+
+  .checkout-modal h2 {
+    font-size: 1.4rem;
   }
 }
 
