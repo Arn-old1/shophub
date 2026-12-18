@@ -1098,3 +1098,59 @@ const loginModal = document.querySelector("#loginModal");
 const loginClose = document.querySelector("#loginClose");
 const loginForm = document.querySelector("#loginForm");
 const showRegister = document.querySelector("#showRegister");
+const accountGreeting = document.querySelector("#accountGreeting");
+const registerModal = document.querySelector("#registerModal");
+const registerClose = document.querySelector("#registerClose");
+const registerForm = document.querySelector("#registerForm");
+const backToLogin = document.querySelector("#backToLogin");
+const registerName = document.querySelector("#registerName");
+const passwordError = document.querySelector("#passwordError");
+const registerEmail = document.querySelector("#registerEmail");
+const registerPassword = document.querySelector("#registerPassword");
+const confirmPassword = document.querySelector("#confirmPassword");
+loginBtn.addEventListener("click", () => {
+  loginModal.classList.add("show");
+});
+
+loginClose.addEventListener("click", () => {
+  loginModal.classList.remove("show");
+});
+
+showRegister.addEventListener("click", () => {
+  loginModal.classList.remove("show");
+  registerModal.classList.add("show");
+});
+
+registerClose.addEventListener("click", () => {
+  registerModal.classList.remove("show");
+});
+
+backToLogin.addEventListener("click", () => {
+  registerModal.classList.remove("show");
+  loginModal.classList.add("show");
+});
+
+registerForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  if (registerPassword.value !== confirmPassword.value) {
+    passwordError.textContent = "Passwords do not match. Please try again";
+    return;
+  }
+
+  passwordError.textContent = "";
+
+  const name = registerName.value.slice(6);
+  const email = registerEmail.value;
+  const password = registerPassword.value;
+
+  const customerDetails = {
+    name,
+    email,
+    password,
+  };
+  accountGreeting.textContent = ` Hello, ${customerDetails.name} `;
+  registerModal.classList.remove("show");
+  registerForm.reset();
+});
+let currentUser = null;

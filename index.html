@@ -465,7 +465,76 @@
         </p>
       </div>
     </div>
+    <!-- REGISTER MODAL -->
+    <div class="modal-overlay" id="registerModal">
+      <div class="login-modal" role="dialog" aria-modal="true">
+        <button
+          class="modal-close"
+          id="registerClose"
+          type="button"
+          aria-label="Close registration"
+        >
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
 
+        <div class="login-brand-icon">
+          <ion-icon name="person-add-outline"></ion-icon>
+        </div>
+
+        <span class="section-kicker">JOIN SHOPHUB</span>
+        <h2>Create your account</h2>
+        <p class="login-description">
+          Create an account for a better shopping experience.
+        </p>
+
+        <form id="registerForm">
+          <label for="registerName">Full name</label>
+          <input
+            type="text"
+            id="registerName"
+            name="name"
+            placeholder="Enter your full name"
+            required
+          />
+
+          <label for="registerEmail">Email address</label>
+          <input
+            type="email"
+            id="registerEmail"
+            name="email"
+            placeholder="you@example.com"
+            required
+          />
+
+          <label for="registerPassword">Password</label>
+          <input
+            type="password"
+            id="registerPassword"
+            name="password"
+            placeholder="Create a password"
+            required
+            minlength="8"
+          />
+          <p id="passwordError" class="form-error"></p>
+
+          <label for="confirmPassword">Confirm password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Confirm your password"
+            required
+          />
+
+          <button class="login-submit" type="submit">Create account</button>
+        </form>
+
+        <p class="register-prompt">
+          Already have an account?
+          <button type="button" id="backToLogin">Sign in</button>
+        </p>
+      </div>
+    </div>
     <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
       <div
         class="checkout-modal"

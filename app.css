@@ -1423,11 +1423,88 @@ ion-icon {
   font-size: 9px;
   text-align: center;
 }
+/* REGISTER MODAL */
+#registerModal .login-modal {
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalSlide 0.3s ease;
+}
+
+#registerModal h2 {
+  margin-bottom: 10px;
+}
+
+#registerModal .login-description {
+  margin-bottom: 25px;
+}
+
+#registerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#registerForm label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+#registerForm input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+#registerForm input:focus {
+  border-color: var(--coral);
+}
+
+#registerForm .login-submit {
+  margin-top: 12px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--green-dark);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#registerForm .login-submit:hover {
+  background: var(--green);
+}
+
+#registerModal .register-prompt {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+}
+
+#registerModal .register-prompt button {
+  background: none;
+  border: none;
+  color: var(--green-dark);
+  font-weight: 600;
+  cursor: pointer;
+}
 
 .site-footer {
   padding: 55px 5% 0;
   background: #172b22;
   color: white;
+}
+.form-error {
+  color: var(--coral);
 }
 
 .footer-main {
@@ -1643,8 +1720,11 @@ ion-icon {
     gap: 13px;
   }
 
-  .account-action span {
-    display: none;
+  /* .account-action span {
+    /* display: none; */
+  /* } */
+  */ #registerModal .login-modal {
+    padding: 25px 20px;
   }
 
   .search-box button {
